@@ -1,0 +1,20 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "started": "20261222-010056Z",
+  "max_tokens": 2500,
+  "status": "complete",
+  "finish_reason": "stop",
+  "usage": {
+    "completion_tokens": 131,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 64,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "reasoning_tokens": 0,
+    "total_tokens": 195
+  },
+  "ended": "2026-12-22T01:00:57.462564+00:00"
+}

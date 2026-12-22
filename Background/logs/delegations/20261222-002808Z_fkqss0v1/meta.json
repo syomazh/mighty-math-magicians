@@ -1,0 +1,8 @@
+{
+  "model": "moonshotai/kimi-k3.1-pro",
+  "started": "20261222-002808Z",
+  "max_tokens": 6400,
+  "status": "failed",
+  "error": "Empty model response",
+  "ended": "2026-12-22T00:30:46.872782+00:00"
+}

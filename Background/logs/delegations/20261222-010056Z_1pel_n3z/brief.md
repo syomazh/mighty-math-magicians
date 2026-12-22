@@ -1,0 +1,1 @@
+Briefly verify two Catalan partition slide examples with arcs joining consecutive members in each block. Is 168/25/34/7 noncrossing and 14/25/368/7 nonnesting? Check counts and exclusions for n=3 and 4. Give concise verdict only.

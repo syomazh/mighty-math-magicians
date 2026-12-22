@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage{amsmath,color}
+\pagestyle{empty}
+\newbox\formbox
+\newcommand{\formula}[1]{%
+\setbox\formbox=\hbox{\color[rgb]{0.086,0.129,0.165}$\displaystyle #1$}%
+\pdfpagewidth=\dimexpr\wd\formbox+2pt\relax
+\pdfpageheight=\dimexpr\ht\formbox+\dp\formbox+2pt\relax
+\hoffset=-1in\voffset=-1in
+\shipout\vbox{\kern1pt\hbox{\kern1pt\box\formbox}}}
+\begin{document}
+\formula{C(x)=\frac{1-\sqrt{1-4x}}{2x}}
+\formula{\frac{d}{dx}\bigl(xC(x)\bigr)=\frac{d}{dx}\left(\frac{1-\sqrt{1-4x}}{2}\right)=(1-4x)^{-1/2}}
+\formula{(n+1)C_n=\binom{-1/2}{n}(-4)^n=\frac{(-1)^n}{4^n}\binom{2n}{n}(-4)^n=\binom{2n}{n}}
+\formula{C_n=\frac{1}{n+1}\binom{2n}{n}}
+\formula{C^{(q)}(x)=1+x\bigl(C^{(q)}(x)\bigr)^k\quad\Longrightarrow\quad \bigl(C^{(q)}\bigr)^r=\bigl(C^{(q)}\bigr)^{r-1}+x\bigl(C^{(q)}\bigr)^{r+k-1}}
+\formula{A(n,r)=A(n,r-1)+A(n-1,r+k-1)}
+\formula{A(n,r)=\binom{kn+r}{n}-k\binom{kn+r-1}{n-1}=\frac{r}{kn+r}\binom{kn+r}{n}}
+\formula{C_n^{(q)}=A(n,1)=\frac{1}{qn+1}\binom{kn}{n}}
+\formula{\binom{\alpha}{j}=\frac{\alpha(\alpha-1)\cdots(\alpha-j+1)}{j!}=\frac{f^{(j)}(0)}{j!},\qquad\binom{\alpha}{0}=1}
+\formula{(1+t)^\alpha=\sum_{j=0}^{\infty}\binom{\alpha}{j}t^j=1+\alpha t+\frac{\alpha(\alpha-1)}{2!}t^2+\cdots,\quad |t|<1}
+\formula{(1-4x)^{-1/2}=1+2x+6x^2+20x^3+\cdots}
+\formula{\underbrace{\hspace{117pt}}_{\displaystyle C_0\,C_2\,=\,2}}
+\formula{\underbrace{\hspace{53pt}}_{\displaystyle C_1\,C_1\,=\,1}}
+\formula{\underbrace{\hspace{117pt}}_{\displaystyle C_2\,C_0\,=\,2}}
+\formula{C(x)=C_0+C_1x+C_2x^2+\cdots=1+x+2x^2+5x^3+14x^4+\cdots}
+\formula{C_n=\sum_{i=0}^{n-1}C_i\,C_{n-1-i}=[x^{n-1}]\,C(x)^2=[x^n]\,xC(x)^2}
+\formula{C(x)=1+xC(x)^2\qquad\Longleftrightarrow\qquad xC(x)^2-C(x)+1=0}
+\formula{\binom{-1/2}{n}=\frac{(-\frac12)(-\frac32)\cdots(-\frac{2n-1}{2})}{n!}=\frac{(-1)^n}{2^n n!}\,1\cdot3\cdots(2n-1)}
+\formula{(2n)!=\underbrace{1\cdot3\cdots(2n-1)}_{\text{odd factors}}\ \cdot\ \underbrace{2\cdot4\cdots(2n)}_{2^n n!}}
+\formula{\binom{-1/2}{n}=\frac{(-1)^n}{2^n n!}\cdot\frac{(2n)!}{2^n n!}=\frac{(-1)^n}{4^n}\binom{2n}{n}}
+\formula{C_0^{(q)}=1,\qquad C_n^{(q)}=\sum_{i_1+\cdots+i_k=n-1}C_{i_1}^{(q)}\cdots C_{i_k}^{(q)}\quad(n\ge1)}
+\formula{C_n^{(q)}=\mathrm{Cat}\bigl(n,qn+1\bigr)=\frac{1}{n}\binom{(q+1)n}{qn+1}}
+\formula{C^{(q)}(x)=\sum_{n\ge0}C_n^{(q)}x^n,\qquad A(n,r)=[x^n]\bigl(C^{(q)}(x)\bigr)^r}
+\formula{C_2^{(2)}=\mathrm{Cat}(2,5)=\frac12\binom{6}{5}=3}
+\formula{\binom{N}{j}=\binom{N-1}{j}+\binom{N-1}{j-1}}
+\formula{B(n,r)=\underbrace{\binom{N-1}{n}-k\binom{N-2}{n-1}}_{\displaystyle B(n,r-1)}+\underbrace{\binom{N-1}{n-1}-k\binom{N-2}{n-2}}_{\displaystyle B(n-1,r+k-1)}}
+\formula{A(0,r)=B(0,r)=1\quad(r\ge0),\qquad A(n,0)=B(n,0)=0\quad(n>0)}
+\formula{\mathrm{Cat}(n,n+1)=C_n}
+\formula{\binom{n+m}{n}\ \text{lattice paths}\qquad\qquad \binom{8}{3}=56}
+\formula{\mathrm{Cat}(n,m)=\frac{1}{n+m}\binom{n+m}{n}}
+\formula{\mathrm{Cat}(n,m)=\frac1m\binom{n+m-1}{n}}
+\formula{\mathrm{Cat}(n,m)=\frac{1}{n+m}\binom{n+m}{n}=\frac1m\binom{n+m-1}{n}=\frac1n\binom{n+m-1}{m}=\frac{(n+m-1)!}{n!\,m!}}
+\formula{C(n,m)=\mathrm{Cat}(n,m)}
+\end{document}
