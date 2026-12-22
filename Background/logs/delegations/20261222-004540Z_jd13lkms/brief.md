@@ -1,0 +1,1 @@
+Verify only these two teaching slide examples in under 100 words. Dyck paths use S P E Q, with P encoding the left subtree. For n=3, group SESESE, SESSEE together, SSEESE alone, SSESEE, SSSEEE together by left subtree size. Check counts. Taylor example: binomial series for (1-4x)^(-1/2) begins 1+2x+6x^2+20x^3. State convergence radius.

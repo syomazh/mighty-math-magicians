@@ -1,0 +1,1 @@
+Check a self-contained k-ary tree generating function proof. F=1+xF^k. Write A(n,r)=[x^n] F^r. For n,r>=1 we get A(n,r)=A(n,r-1)+A(n-1,r+k-1). Proposed solution for n>=1 is binom(kn+r,n)-k binom(kn+r-1,n-1), with A(0,r)=1 and A(n,0)=0 for n positive. Verify Pascal identity, induction order and r=1 simplification. Respond concisely.

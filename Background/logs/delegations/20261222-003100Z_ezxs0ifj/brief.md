@@ -1,0 +1,1 @@
+Verify by direct calculation only: path from (0,5) to (3,0), S decreases y by 1, E increases x by 1. For SSESSESE give y at each E, French bottom-up rows of cells under those horizontal segments, and values of 15-5x-3y immediately after each E. Respond in three lines.
