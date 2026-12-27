@@ -1,0 +1,8 @@
+{
+  "model": "mistralai/mistral-5-flash",
+  "started": "20261223-224748Z",
+  "max_tokens": 2200,
+  "status": "failed",
+  "error": "Empty model response",
+  "ended": "2026-12-23T22:48:00.549903+00:00"
+}

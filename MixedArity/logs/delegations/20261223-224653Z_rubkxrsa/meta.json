@@ -1,0 +1,8 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "started": "20261223-224653Z",
+  "max_tokens": 3200,
+  "status": "failed",
+  "error": "Open Math OS returned HTTP 429",
+  "ended": "2026-12-23T22:46:53.997996+00:00"
+}
