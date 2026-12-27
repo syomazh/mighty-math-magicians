@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.89in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz,fancyhdr,booktabs,microtype}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{162E48}
+\definecolor{sea}{HTML}{00766D}
+\definecolor{rust}{HTML}{AE4723}
+\definecolor{mist}{HTML}{E5F4F2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}MIGHTY MATH MAGICIANS\quad / \quad RESEARCH NOTES}
+\fancyhead[R]{\small\sffamily\color{ink}ROUND 2}
+\fancyfoot[L]{\small\sffamily\color{ink}Mixed arity and Catalan paths}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\sub}[1]{\par\medskip{\large\sffamily\bfseries\color{sea}#1\par}}
+\newcommand{\result}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{\textbf{\color{sea}#1.} #2}}\par\endgroup\smallskip}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\w}[1]{\texttt{#1}}
+\newcommand{\leaf}[2]{\filldraw[draw=ink,fill=white,thick] (#1,#2) circle(2.6pt);}
+\newcommand{\nodeat}[4]{\node[circle,fill=#4,text=white,font=\small\bfseries,inner sep=2.2pt] at (#1,#2) {#3};}
+\newcommand{\exTree}{
+\draw[ink,thick] (1,1.3)--(2.5,2.6)--(4,1.3);
+\foreach \x in {0,1,2}{\draw[ink,thick](1,1.3)--(\x,0);\leaf{\x}{0}}
+\foreach \x in {3.5,4.5}{\draw[ink,thick](4,1.3)--(\x,0);\leaf{\x}{0}}
+\nodeat{2.5}{2.6}{2}{ink}\nodeat{1}{1.3}{3}{rust}\nodeat{4}{1.3}{2}{ink}}
+\newcommand{\exPath}{
+\fill[sea!25](0,0) rectangle(3,1);
+\draw[step=1,ink!24] (0,0) grid(5,3);
+\draw[dashed,rust,thick](0,3)--(5,0);
+\draw[very thick,sea](0,3)--(0,1)--(3,1)--(3,0)--(5,0);}
+\begin{document}\color{ink}
+\titleline{Mixed-arity trees and Catalan paths}
+{\large\sffamily Rational slopes, triangular partitions and the role of symmetry\par}
+\medskip
+A \emph{plane tree} has a root and a left-to-right order on the children of each vertex. A vertex's \emph{arity} is its number of children. A leaf has arity zero.
+
+\textbf{Preorder} is a recursive rule for listing all vertices. Write down the root. Then, for each child from left to right, list its entire subtree by the same rule. At a leaf, write down the leaf and return. Each vertex appears exactly once, when first reached. In particular, every subtree occupies a consecutive block in the list.
+
+The \emph{signature} records the arities in preorder, skipping the leaves.
+
+\result{Main distinction}{Fixing the \emph{ordered signature} models all subpartitions of a given shape. Fixing only the \emph{multiset} restores the freedom to permute children. For a coprime rational slope we can pass between these settings by a second action, which permutes arities on a circular word and then finds the root again.}
+
+\sub{A running example}
+The blue labels $v_1,\ldots,v_8$ give the visit order. Numbers inside the disks give arities. Read a south step for each internal vertex and an east step for each leaf.
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\exPath
+\node at (2.5,-.91){\small French partition $(3)$};
+\node at (6.5,1.6){$\longleftrightarrow$};
+\begin{scope}[xshift=8cm,yshift=0.15cm]\exTree
+\foreach \x/\y/\i in {2.5/3.16/1,1/1.86/2,4/1.86/6,0/-.32/3,1/-.32/4,2/-.32/5,3.5/-.32/7,4.5/-.32/8}{
+\node[font=\small,text=blue!65!ink] at (\x,\y){$v_{\i}$};}
+\end{scope}
+\node at (10.4,-.91){\small Signature $(2,3,2)$};
+\end{tikzpicture}
+
+\small
+\begin{tabular}{r@{\quad}c|cccc|ccc}
+ & Root & \multicolumn{4}{c|}{Left subtree} & \multicolumn{3}{c}{Right subtree}\\
+Visit & $v_1$ & $v_2$ & $v_3$ & $v_4$ & $v_5$ & $v_6$ & $v_7$ & $v_8$\\
+Arity & \textbf{2} & \textbf{3} & 0 & 0 & 0 & \textbf{2} & 0 & 0\\
+Step & S & S & E & E & E & S & E & E
+\end{tabular}
+\end{center}
+We visit all three leaves of $v_2$ before moving to its sibling $v_6$. Keeping just the entries at $v_1,v_2,v_6$ gives the signature $(2,3,2)$.
+
+ There are \textbf{7} trees of signature $(2,3,2)$, \textbf{21} trees with arity multiset $\{2,2,3\}$, and \textbf{2} plane orderings of this particular unordered tree. Only one of the two orderings has the required signature.
+
+\sub{Guide to the note}
+Page 2 gives the signature bijection. Pages 3--4 compare the two actions. Pages 5--6 connect forests to divisibility. Page 7 gives a rectangle check and references. Appendices A and B cover the two-component case and the statistics area and dinv.
+\newpage
+\titleline{1\quad From a boundary to a signature}\begingroup\small\setlength{\parskip}{2pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+Let $s=(s_1,\ldots,s_n)$ be a signature, allowing $s_i=1$. There are $n$ internal vertices and $m=1+\sum_i(s_i-1)$ leaves. Put $B_0=0$ and $B_i=\sum_{j=1}^i(s_j-1)$. Let $x_i$ count the leaves preceding internal vertex $i$.
+
+\result{Signature bijection \textnormal{[1, Theorem 3.6]}}{Trees of signature $s$ correspond bijectively to
+\[
+0=x_1\le x_2\le\cdots\le x_n,\qquad x_i\le B_{i-1}.
+\]
+In French notation the bottom row comes first. Thus the diagram $\lambda=(x_n,\ldots,x_1)$ ranges over all subpartitions of $\tau=(B_{n-1},\ldots,B_0)$.}
+
+\sub{Recovering the tree from its signature and preorder word}
+Start with one open root position. Read the word from left to right, always filling the first open position. For the $i$th \w{I}, insert an internal vertex and put its $s_i$ child positions, in left-to-right order, \emph{ahead of} all remaining positions. For \w{L}, insert a leaf. The last letter must fill the last position.
+
+For $s=(2,3,2)$, the pictures show successive prefixes of \w{IILLLILL}. Squares mark open positions.
+\par\centerline{\begin{tikzpicture}[x=.60cm,y=.54cm,slot/.style={draw=sea,fill=mist,thick,minimum size=5pt,inner sep=0pt},v/.style={circle,fill=ink,text=white,font=\scriptsize,inner sep=1.5pt}]
+\foreach \k/\word in {0/I,1/II,2/IILLL,3/IILLLI,4/IILLLILL}{
+\begin{scope}[xshift=\k*3.07cm]
+\draw (1,1)--(2.2,2.2)--(3.4,1);
+\node[v] at (2.2,2.2){2};
+\ifnum\k=0 \node[slot] at (1,1){};\else
+\foreach \a in {0,1,2}{\draw(1,1)--(\a,0);
+\ifnum\k=1 \node[slot] at (\a,0){};\else \leaf{\a}{0}\fi}
+\node[v,fill=rust] at (1,1){3};\fi
+\ifnum\k<3 \node[slot] at (3.4,1){};\else
+\foreach \a in {2.9,3.9}{\draw(3.4,1)--(\a,0);
+\ifnum\k=3 \node[slot] at (\a,0){};\else \leaf{\a}{0}\fi}
+\node[v] at (3.4,1){2};\fi
+\node[font=\ttfamily\footnotesize] at (2,-.62){\word};
+\end{scope}}
+\end{tikzpicture}}
+\textbf{Proof of the bijection.} Before the $i$th \w{I} there must be $1+B_{i-1}-x_i>0$ open positions. Conversely, insert $x_{i+1}-x_i$ leaves between successive internal vertices and $m-x_n$ at the end. The inequalities keep a position available until the final leaf closes the tree. \hfill$\square$
+\sub{Rational boundaries}
+For coprime $n,m$, the path goes from $(0,n)$ to $(m,0)$. After $i$ south steps, at most $\fl{im/n}$ east steps are allowed. Consequently [1, Eq.~(3.1)]
+\[
+ B_i=\fl{im/n}\quad(0\le i<n),\qquad
+ s_i=\ce{im/n}-\fl{(i-1)m/n}\quad(1\le i\le n).
+\]
+The ceiling accounts for the final endpoint. For $m=(q-1)n+1$ every arity is $q$, recovering the Round 1 convention for Fuss--Catalan numbers.
+\begin{center}
+\begin{tikzpicture}[scale=.57]
+\foreach \t/\a/\b/\sig/\cnt in {0/1/2/223/5,7/1/3/232/7,14/2/3/322/9}{
+\begin{scope}[xshift=\t cm]
+\fill[sea!22](0,0) rectangle(\b,1) (0,1) rectangle(\a,2);
+\draw[ink!23](0,0) grid(5,3);
+\draw[very thick,sea](0,3)--(0,2)--(\a,2)--(\a,1)--(\b,1)--(\b,0)--(5,0);
+\node at (2.5,-.65){\small $\sig\quad \cnt$ trees};
+\end{scope}}
+\draw[rust,dashed,thick](7,3)--(12,0);
+\end{tikzpicture}
+\end{center}
+For $232$, $x_2=0$ gives four choices of $x_3$, and $x_2=1$ gives three.
+
+\sub{Arbitrary triangular boundaries}
+A triangular partition consists of the cells cut off by a line [2]. For \emph{any} partition, pad with a top zero, read its widths from top to bottom as $B_0,\ldots,B_{n-1}$, choose $m>B_{n-1}$, and set $s_i=1+B_i-B_{i-1}$ with $B_n=m-1$. Equal widths produce unary vertices. Changing $m$ only changes the final arity and the trailing leaves.
+
+\begin{minipage}{.28\linewidth}\centering
+\begin{tikzpicture}[scale=.44]
+\fill[sea!22](0,0) rectangle(4,1) (0,1) rectangle(2,2) (0,2) rectangle(1,3);
+\draw[ink!30](0,0) grid(6,4);
+\draw[sea,very thick](0,4)--(0,3)--(1,3)--(1,2)--(2,2)--(2,1)--(4,1)--(4,0)--(6,0);
+\draw[rust,dashed,thick](0,{23/6})--({23/4},0);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.7\linewidth}
+\small\textbf{A cut with nonintegral intercepts.} The line $4x+6y=23$ gives column heights $(3,2,1,1)$, hence $\tau=(4,2,1)$. Taking $m=6$ gives $B=(0,1,2,4,5)$ and $s=(2,2,3,2)$. For $x_3=0,1,2$ there are respectively $5,8,6$ choices of $(x_2,x_4)$. Thus this triangular Catalan number is $19$.
+\end{minipage}
+
+\par\endgroup\newpage
+\titleline{2\quad An action with one representative per orbit}
+Let $D$ be an arity multiset with $n$ entries and $\sum_{a\in D}(a-1)=m-1$, counting repetitions. Let $\mathcal T_D$ contain all its plane trees. Assume $\gcd(n,m)=1$.
+
+Take any $T\in\mathcal T_D$. Read $T$ in preorder, writing \w{I} for each internal vertex, regardless of its arity, and \w{L} for each leaf. The tree on page 1 gives \w{IILLLILL}, corresponding to the path \w{SSEEESEE}. Join the ends of the word and forget the starting point. Call the resulting necklace $\pi(T)$. This defines a map $\pi\colon\mathcal T_D\to\mathcal N_{n,m}$, where $\mathcal N_{n,m}$ is the set of words with $n$ copies of \w{I} and $m$ copies of \w{L}, taken up to cyclic rotation.
+
+\sub{The $S_n$-action on $\mathcal T_D$}
+\textbf{1. Number the internal positions.} Keep each arity attached to its \w{I} in the circular word of $T$. Give \w{I} weight $m$ and \w{L} weight $-n$. The total is zero. Coprimality makes the partial sums before the endpoint distinct, since no proper nonempty segment has weight zero. Start at the minimum. This \emph{rational cut} gives the Dyck path. Number the \w{I} positions from $1$ to $n$ in this frame.
+
+\textbf{2. Permute the arities.} For $\sigma\in S_n$, move the arity at position $i$ to position $\sigma(i)$ for each $i$, keeping the letters fixed.
+
+\textbf{3. Recover the tree $\sigma\cdot T$.} Give each \w{I} of new arity $a$ weight $a-1$ and each \w{L} weight $-1$. The sum is $-1$. By the cycle lemma [3] exactly one cut has nonnegative proper partial sums. Start at the first minimum among the sums before the endpoint. Read the resulting word as a preorder tree.
+
+The rational cut depends only on the letters, so the next permutation uses the same numbering. Thus the identity recovers $T$ and successive permutations compose as in $S_n$.
+
+\result{Transversal theorem}{Each fiber of $\pi$ is one orbit of this action, of size $n!/\prod_a c_a!$, where $c_a$ is the multiplicity of $a$ in $D$. If $D$ comes from the rational signature, each orbit contains exactly one tree of that signature.}
+
+\textbf{Proof.} Each assignment of $D$ to the numbered positions gives exactly one tree by step 3. All such assignments are related by permutations, and there are $n!/\prod_a c_a!$ of them. By page 2, assigning the rational signature in the rational frame makes that cut a valid tree cut. Conversely, a tree with that signature already reads as a rational Dyck path, so its root must be at the unique rational cut. \hfill$\square$
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Arity assignment in the reference frame & Tree preorder ($0$ is a leaf) & Signature\\
+\midrule
+\w{2 2 0 0 0 3 0 0} & \w{3 0 0 2 2 0 0 0} & $322$\\
+\textcolor{sea}{\w{2 3 0 0 0 2 0 0}} & \textcolor{sea}{\w{2 3 0 0 0 2 0 0}} & $\mathbf{232}$\\
+\w{3 2 0 0 0 2 0 0} & \w{3 2 0 0 0 2 0 0} & $322$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.48cm]
+\foreach \x/\a in {0/2,1/2,2/0,3/0,4/0,5/3,6/0,7/0}{
+\node[draw=ink!40,minimum size=.55cm] at (\x,0){$\a$};}
+\draw[sea,thick,<-](-.48,0)--(-1.1,0) node[left]{\small rational cut};
+\draw[rust,thick,<-](4.5,-.2)--(4.5,-1.05)--(8,-1.05)node[right]{\small tree cut in row 1};
+\end{tikzpicture}
+\end{center}
+The table is one entire orbit. It contains two trees of signature $322$ and none of signature $223$. In the first row the third internal vertex becomes the root.
+
+Counting the $\Cat(n,m)=\binom{n+m}{n}/(n+m)$ necklaces [4] gives the classical prescribed-degree formula [5], $|\mathcal T_D|=\bigl(n!/\prod_a c_a!\bigr)\Cat(n,m)$.
+\newpage
+\titleline{3\quad What symmetry can and cannot select}
+\sub{Child permutations can miss an entire class}
+Reordering children preserves the unordered rooted tree. In particular, if all internal vertices lie on one chain, their order never changes. The same obstruction applies to cyclic rotations, to arbitrary permutations, and to any subgroup of them.
+\begin{center}
+\begin{tikzpicture}[scale=.77]
+\foreach \x/\b/\c in {0/2/3,7/3/2}{
+\begin{scope}[xshift=\x cm]
+\draw[ink,thick](0,2)--(1,3)--(2,2) (2,2)--(3,1);
+\leaf{0}{2}
+\foreach \i in {1,...,\b}{\ifnum\i<\b
+\draw[ink,thick](2,2)--(.8*\i,1);\leaf{.8*\i}{1}\fi}
+\foreach \i in {1,...,\c}{\draw[ink,thick](3,1)--(1.6+.8*\i,0);\leaf{1.6+.8*\i}{0}}
+\nodeat{1}{3}{2}{ink}\nodeat{2}{2}{\b}{sea}\nodeat{3}{1}{\c}{rust}
+\end{scope}}
+\node at (2,-.65){\small $223$ throughout the orbit};
+\node at (9,-.65){\small $232$ throughout the orbit};
+\end{tikzpicture}
+\end{center}
+For full child permutations the left orbit contains $2\cdot2=4$ trees and misses the target. All $2\cdot3=6$ trees in the right orbit hit it. Moreover, swapping the two subtrees of the tree on page 1 changes its cyclic list of east-run lengths from $(0,3,2)$ to $(0,2,3)$. These lists are not rotations. Thus child swaps can also move between the fibers on page 3.
+
+\sub{Can a different triangular shape work?}
+\result{Rigidity for a fixed coprime rectangle}{Among signatures with $n$ internal vertices and $m$ leaves, the rational signature is the only one whose trees represent every binary necklace exactly once. This statement compares each signature with the action for its own multiset.}
+
+\textbf{Proof.} Put $F_i=\fl{im/n}$ for $0\le i\le n$. Consider the necklace whose successive runs of east steps after the south steps have lengths $F_i-F_{i-1}$. In every frame beginning with a south step the first $i$ complete runs contain at least $F_i$ east steps, since
+\[
+ \fl{(j+i)m/n}-\fl{jm/n}\ \ge\ \fl{im/n}.
+\]
+If this necklace has a representative, the signature bounds must satisfy $B_i\ge F_i$ for all $i<n$. Hence every rational path is allowed. A strict inequality admits at least one extra path, obtained by taking $x_{i+1}=B_i$ for every $i$. Its necklace already has a rational representative. This proves necessity, and page 3 proves sufficiency. \hfill$\square$
+
+For instance, $(2,1)$ is triangular, cut out by $x+y\le3$ on positive cell coordinates. In our $5$ by $3$ frame it gives $223$ and misses the necklace on page 3. The obstruction depends on the chosen frame. The same shape has the usual rational realization with $(n,m)=(3,4)$. If $\gcd(n,m)>1$, periodic words and tied minima require separate treatment [4].
+
+\newpage
+\titleline{4\quad From a mixed tree to a cyclic forest}\begingroup
+Write $m=(q-1)n+r$ with $q\ge2$, $1\le r\le n$ and $\gcd(n,r)=1$. The rational signature contains $r-1$ vertices of arity $q+1$ and $n-r+1$ of arity $q$. The extra slots occur where $\fl{ir/n}$ increases, for $1\le i<n$.
+
+In a $q$-ary tree, every internal vertex has exactly $q$ children.
+
+\result{Forest correspondence}{Trees of rational signature are in bijection with ordered forests of $r$ plane $q$-ary trees with $n$ internal vertices, taken up to cyclic rotation of the components.}
+
+\textbf{Idea of the proof.} Keep the preorder word unchanged. Apply the reconstruction algorithm on page 2 with the constant signature $(q,\ldots,q)$ in place of $s$ and start with $r$ ordered root positions. This produces the forest.
+
+\textbf{Proof.} After $i$ internal vertices and $j$ leaves the forest has $r+(q-1)i-j$ open positions. On a nonempty proper rational prefix $nj<mi$, so this number is positive. At the endpoint it is zero. Thus the word parses uniquely into a forest, allowing single leaves as components.
+
+Conversely, cut the forest word at its unique rational minimum, using weights $m,-n$ as on page 3. This minimum occurs at a component boundary. Indeed, on a proper prefix of any component, $j\le(q-1)i$, so its relative weight $mi-nj$ is at least $ri$, strictly positive for a nonempty proper prefix. Hence the rational cut only rotates the components. Restoring the signature in that frame gives the inverse. \hfill$\square$
+
+\sub{Example with three components}
+Take $q=2$, $n=5$, $r=3$. Then $m=8$ and $s=(2,3,2,3,2)$. Use $(2,2,2,2,2)$ in its place. Starting each component with one slot, add one for \w{I} and subtract one for \w{L}. Cut whenever the count returns to zero.
+\[
+\underbrace{\w{IILLL}}_{A:\ 2\text{ internal}}
+\quad\underbrace{\w{IILLILL}}_{B:\ 3\text{ internal}}
+\quad\underbrace{\w{L}}_{C:\ 0\text{ internal}}
+\]
+A component with $a$ internal vertices has weight $8a-5(a+1)=3a-5$. Starting from $(B,C,A)$, the boundary sums are $0,4,-1,0$. The minimum occurs just before $A$, so we rotate to $(A,B,C)$ and restore $s$ to recover the mixed tree.
+\sub{Counting the rotations}
+A periodic tuple would repeat a block a number of times dividing both $n$ and $r$. Thus every orbit has size $r$. The classical ordered-forest count [6, 11] agrees with the bijection,
+\[
+ R_{q,r}(n)=\frac{r}{qn+r}\binom{qn+r}{n}=r\,\Cat(n,m).
+\]
+The forest count itself holds without coprimality.
+\sub{Relation to the cycle lemma}
+Dershowitz and Zaks [10, \S3] arrange tree patterns on a circle and graft them into a forest. Take $n$ vertices with $q$ child slots each and $m$ leaves. Their cycle lemma for trees gives $n+m-qn=r$ valid starting positions. In preorder these are exactly the starts of the $r$ components. Their later enumeration [11, \S2.1] uses postorder.
+
+Here we combine this forest construction with the signature bijection [1, Theorem 3.6]. The rational cut singles out one of those $r$ starts, so the mixed tree and the resulting ordered forest have the same preorder word.\par\endgroup
+
+\newpage
+\titleline{5\quad Exact divisibility in a mixed family}
+Assume now $q=p^k$ with $p$ prime, $1\le r<q$, and keep the hypotheses of page 5. Write $m=\sum_h a_hp^h$, $r=\sum_j b_jp^j$, and let $s_p$ denote the sum of base-$p$ digits. Set $d_r=(s_p(m)-s_p(r))/(p-1)$ and $r_0=r/p^{v_p(r)}$.
+
+\result{Corollary of Locally Trivial, Theorem 4.2 [8]}{For the rational-signature trees of page 5 the exact exponent and first nonzero digit are
+\[
+ e=v_p(\Cat(n,m))=d_r-v_p(r),\qquad
+ \frac{\Cat(n,m)}{p^e}\equiv
+ \frac{(-1)^{d_r}\prod_j b_j!}{r_0\prod_h a_h!}\pmod p .
+\]
+All denominators in the congruence are units modulo $p$.}
+
+\textbf{Proof.} The forest theorem gives exponent $d_r$ and unit $(-1)^{d_r}\prod b_j!/\prod a_h!$ for $R_{q,r}(n)$. Divide by the size $r$ of a component-rotation orbit, removing its $p$-power before taking the residue. \hfill$\square$
+
+\sub{Where the prime power enters}
+Both Round 1 proofs [7,8] expand a $q$-ary vertex into a perfect $p$-ary tree of height $k$. For the forest, Locally Trivial arrange the roots in $b_j$ batches of $p^j$, adding a perfect tree of height $j$ above each batch. Local rotations act on the expanded trees. The minimal orbits are counted by collapsing perfect subtrees and then cycling labels on the resulting leaves.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[ink,thick](0,0)--(1.5,1.4)--(1,0) (2,0)--(1.5,1.4)--(3,0);
+\foreach \x in {0,1,2,3}{\leaf{\x}{0}}\nodeat{1.5}{1.4}{4}{ink}
+\node at (4.3,.8){$\longmapsto$};
+\draw[ink,thick](5.5,0)--(6,.9)--(6.5,0) (7.5,0)--(8,.9)--(8.5,0) (6,.9)--(7,1.8)--(8,.9);
+\foreach \x in {5.5,6.5,7.5,8.5}{\leaf{\x}{0}}
+\foreach \x in {6,8}{\nodeat{\x}{.9}{2}{sea}}\nodeat{7}{1.8}{2}{sea}
+\draw[rust,thick](11,.7)--(12.5,1.8)--(14,.7);
+\nodeat{12.5}{1.8}{2}{rust}
+\foreach \x/\i in {11/1,14/2}{\node[draw=ink,fill=white,rounded corners] at (\x,.5){$T_{\i}$};}
+\node at (4.3,-.58){\small One expanded vertex};
+\node at (12.5,-.58){\small Two roots in one batch};
+\end{tikzpicture}
+\end{center}
+\textbf{Numerical check [8, Remark 4.3].} For $q=4$, $n=3$, $r=2$ we get $m=11=(1011)_2$, signature $(4,5,4)$ and $d_r=3-1=2$. The $52$ ordered forests pair off to give $26$ rational trees. Thus $v_2(26)=2-1=1$. Dividing by the orbit size matters even in this small example.
+
+\sub{What the argument leaves open}
+The forest proof needs no commutation between local rotations and component rotation. It counts the ordered set first. A direct proof by local symmetries on the original mixed trees would need to handle the changed preorder and the exceptional slots. The chain example rules out a simple transversal by child permutations. It does not rule out a different divisibility argument.
+
+\newpage
+\titleline{6\quad A rectangle check and sources}
+For arbitrary coprime $n,m$ with $m>1$, take the auxiliary multiset consisting of one $m$-ary vertex and $n-1$ unary vertices. Page 3 gives $n$ decorations per necklace. There is also a direct rectangle interpretation.
+\begin{center}
+\begin{tikzpicture}[scale=.67]
+\draw[ink,thick](2,3)--(2,2);
+\foreach \x in {0,1,2,3,4}{\draw[ink,thick](2,2)--(\x,.85);}
+\foreach \x in {0,1,3,4}{\leaf{\x}{.85}}
+\draw[ink,thick](2,.85)--(2,0);\leaf{2}{0}
+\nodeat{2}{3}{1}{sea}\nodeat{2}{2}{5}{ink}\nodeat{2}{.85}{1}{sea}
+\node at (2,-.65){\small $(1,0,0,1,0,0)$};
+\node at (6,1.4){$\longleftrightarrow$};
+\begin{scope}[xshift=8cm,yshift=.5cm]
+\draw[ink!25](0,0) grid(5,2);
+\draw[sea,very thick](0,2)--(0,1)--(3,1)--(3,0)--(5,0);
+\node at (2.5,-1.15){\small \w{SEEESEE}};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Count the unary vertices above the branching vertex and on the $m$ branches in order. These $m+1$ numbers sum to $n-1$. Write runs of that many south steps, separated by single east steps. The inverse reads the runs, including empty ones. Hence
+\[
+ n\Cat(n,m)=\binom{n+m-1}{m},\qquad
+ v_p(\Cat(n,m))=\frac{s_p(n-1)+s_p(m)-s_p(n+m-1)}{p-1}-v_p(n).
+\]
+The second identity is Kummer's carry theorem [9]. Applying the Round 1 binomial argument [7, Appendix] to these words gives the same count. The auxiliary tree is a different encoding of a rectangle path and does not explain rotations of the original mixed vertices.
+
+\sub{Sources and attribution}
+{\small\raggedright\setlength{\parskip}{3pt}
+[1] C. Ceballos and R. S. Gonz\'alez D'Le\'on, \href{https://arxiv.org/abs/1805.03863}{\emph{Signature Catalan Combinatorics}}, J. Combinatorics 10 (2019). Equation (3.1), Theorem 3.6 and the area labeling. We reflect north steps to south steps.
+
+[2] F. Bergeron and M. Mazin, \href{https://arxiv.org/abs/2203.15942}{\emph{Combinatorics of Triangular Partitions}}, \S\S1, 4.1. Triangular cuts, normalized slopes and similar cells.
+
+[3] A. Dvoretzky and T. Motzkin, \emph{A problem of arrangements}, Duke Math. J. 14 (1947), 305--313. Cycle lemma. We use its total-minus-one form for preorder words.
+
+[4] M. T. L. Bizley, \href{https://bergeron.math.uqam.ca/wp-content/uploads/2014/09/Bizley.pdf}{\emph{Derivation of a new formula for the number of minimal lattice paths \ldots}}, J. Inst. Actuaries 80 (1954), 55--62. Historical reference for rational enumeration, including the noncoprime case.
+
+[5] R. P. Stanley, \emph{Enumerative Combinatorics}, vol. 2, \S5.3. Theorem 5.3.10, $k=1$, attributed there to Erd\'elyi and Etherington.
+
+[6] G. N. Raney, \emph{Functional composition patterns and power series reversion}, Trans. Amer. Math. Soc. 94 (1960), 441--451. Ordered forests and Raney numbers.
+
+[7] Mighty Math Magicians, \href{https://github.com/syomazh/mighty-math-magicians/blob/82856c13f13fc5824525f858506a277e13097d5e/report.tex}{\emph{Round 1 report on Problem 137}}, Caltech Mathathon (2026), \S3 and the lattice-path proof.
+
+[8] A. Jain, A. Manas, D. Nedeva and D. Pramatarova (Locally Trivial), \emph{Carries and Cyclic Tree Orbits}, Round 1 report, 15 November 2026, \S\S2, 4, especially Theorem 4.2.
+
+[9] E. E. Kummer, \emph{\"Uber die Erg\"anzungss\"atze zu den allgemeinen Reciprocit\"atsgesetzen}, J. reine angew. Math. 44 (1852), 93--146.
+
+[10] N. Dershowitz and S. Zaks, \href{https://groups.csail.mit.edu/tds/papers/Zaks/TM-271.pdf}{\emph{Patterns in Trees}}, MIT/LCS/TM-271 (1984), \S3, Cycle Lemma for Trees.
+
+[11] N. Dershowitz and S. Zaks, \href{https://www.cs.tau.ac.il/~nachumd/papers/CL.pdf}{\emph{The Cycle Lemma and Some Applications}}, European J. Combin. 11 (1990), 35--40, \S2.1.
+
+\textit{Scope.} The preorder test, transversal, rigidity argument and cyclic forest correspondence are derived here from the cited results. No priority claim is intended.\par}
+\newpage
+\titleline{Appendix A\quad Two components and one extra child}
+In the two-component case of the forest correspondence on page 5, we can move the single exceptional arity $q+1$ to the root. Every subtree below the root then has constant arity $q$ at its internal vertices.
+
+\sub{Choosing the first component}
+Take $m=(q-1)n+2$ with $\gcd(n,2)=1$, so $n$ is odd. The exceptional vertex occurs at $i=(n+1)/2$. The first component of the canonical forest is the larger one, since a component with $a$ internal vertices has weight $2a-n$.
+
+\sub{Joining the two trees}
+Join the components by appending the second as the last child of the first root. This moves the exceptional arity to the root while keeping the preorder word.
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\exTree
+\node at (2.3,-.65){\small Mixed tree};
+\node at (5.35,1.25){$\longrightarrow$};
+\begin{scope}[xshift=6cm]
+\draw[ink,thick](0,0)--(.65,1.3)--(1.3,0) (.65,1.3)--(1.6,2.6)--(2.5,1.3)
+(3.4,0)--(4,1.3)--(4.6,0);
+\foreach \x in {0,1.3,3.4,4.6}{\leaf{\x}{0}}\leaf{2.5}{1.3}
+\nodeat{.65}{1.3}{2}{ink}\nodeat{1.6}{2.6}{2}{ink}\nodeat{4}{1.3}{2}{ink}
+\node at (2.3,-.65){\small Sizes $(2,1)$};
+\end{scope}
+\node at (11.45,1.25){$\longrightarrow$};
+\begin{scope}[xshift=12.2cm]
+\draw[ink,thick](0,0)--(.65,1.3)--(1.3,0) (.65,1.3)--(2.3,2.6)--(2.3,1.3)
+(3.4,0)--(4,1.3)--(4.6,0) (2.3,2.6)--(4,1.3);
+\foreach \x in {0,1.3,3.4,4.6}{\leaf{\x}{0}}\leaf{2.3}{1.3}
+\nodeat{.65}{1.3}{2}{ink}\nodeat{2.3}{2.6}{3}{rust}\nodeat{4}{1.3}{2}{ink}
+\node at (2.3,-.65){\small Extra slot at root};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+All three pictures read \w{SSEEESEE}. In the last picture the final child subtree has fewer than $n/2$ internal vertices. This condition is sufficient as well, since splitting off that child recovers the larger component first.
+
+\sub{What happens to the symmetry?}
+Permuting children below the root preserves the size of each root subtree. At the root, a permutation can move a large subtree into the last position and violate the size condition. The construction thus isolates the restriction at one vertex. The divisibility argument on page 6 does not require this construction.
+
+\newpage
+\titleline{Appendix B\quad Reading area and dinv on the tree}
+Area has a local interpretation during preorder traversal. Just before visiting internal vertex $i$, set aside its own position and count the other open positions. These are the pending right siblings along the path from the root to $i$. Their number is $B_{i-1}-x_i$. Summing gives the area labeling of [1, \S3.2.1],
+\[
+ \operatorname{area}_\tau(T)=|\tau|-|\lambda|=\sum_{i=1}^n(B_{i-1}-x_i).
+\]
+For dinv we use a different kind of data. Each cell of $\lambda$ records a leaf followed somewhere later in preorder by an internal vertex.
+
+\result{Preorder test for dinv}{For each leaf $L$ preceding an internal vertex $V$, count the leaves $a$ and internal vertices $\ell$ \emph{strictly between} them. Count the pair once if
+\[
+ \ell\ \le\ t(a+\ell+1)\ <\ \ell+1 .
+\]
+The total is the similarity statistic of Bergeron and Mazin [2, \S4.1] for their standard parameter $t=t_\tau$. For rational dinv use $t=n/(n+m)$ for the indicated rectangle.}
+
+\textbf{Why it works.} The $j$th leaf and $i$th internal vertex give a cell precisely when $j\le x_i$. Put it in column $j$ of the row of length $x_i$, even if several rows have that length. Its arm counts the later leaves before $V$. Its leg counts earlier internal vertices after $L$, since each of their rows reaches column $j$. These are exactly $a$ and $\ell$ in the test. Substituting in the hook inequalities of [2] proves the claim.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\fill[rust!15](0,0) rectangle(1,1);
+\fill[sea!20](1,0) rectangle(3,1);
+\draw[ink,thick](0,0) grid(3,1);
+\foreach \x/\a in {.5/2,1.5/1,2.5/0}{\node at (\x,.5){$\a$};}
+\draw[ink!40,dashed](0,1)--(0,2)--(1,2)--(1,1);
+\node at (1.5,-.55){\small Arm lengths};
+\foreach \x/\c in {0/S,1/S,2/E,3/E,4/E,5/S,6/E,7/E}{
+\node[font=\ttfamily\large] at (5.5+\x,1.35){\c};}
+\foreach \x/\c in {2/rust,3/sea,4/sea}{
+\draw[\c,thick] (5.5+\x,1.05) -- (5.5+\x,.85) -- (10.5,.85) -- (10.5,1.05);
+\node[\c] at (5.5+\x,.37){\ifnum\x=2 $\times$\else $\checkmark$\fi};}
+\node at (8.5,-.55){\small Three candidate leaves before the last \w{S}};
+\end{tikzpicture}
+\end{center}
+\textbf{Example.} Our tree gives $\lambda=(3)$ inside $\tau=(3,1)$. There is one missing cell, so the area is $1$. Each candidate has $\ell=0$. At $t=3/8$ the three test values are $9/8,6/8,3/8$. Only the last two are below $1$, so $\operatorname{dinv}=2$.
+
+\sub{Which slope?}
+For a cut with positive normal $(t,1-t)$ the absolute slope is $t/(1-t)$. A triangular shape can admit several cuts. Bergeron and Mazin use the midpoint of the interval of admissible \emph{normalized} parameters. The half-open inequality above fixes the boundary convention. The tree test is a translation of their hook definition, with the same parameter choice.
+
+\end{document}
